@@ -4,6 +4,179 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAKSENSE FREESTYLE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ padding:20px;
+ background:#080808;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+.container{
+ max-width:450px;
+ margin:20px auto;
+ background:#151515;
+ padding:22px;
+ border:1px solid #ff2525;
+ border-radius:20px;
+}
+h1{text-align:center;color:#ff2929;font-size:32px}
+.sub{text-align:center;color:#aaa}
+h2{color:#ff2929;font-size:19px}
+.item{
+ background:#242424;
+ padding:15px;
+ margin:13px 0;
+ border-radius:12px;
+}
+label{display:block;margin-bottom:10px}
+select,input{
+ width:100%;
+ padding:12px;
+ border-radius:8px;
+ border:1px solid #555;
+ background:#303030;
+ color:white;
+}
+input[type=range]{padding:0;accent-color:red}
+.value{color:#ff2929;font-weight:bold}
+button{
+ width:100%;
+ padding:15px;
+ background:#e21b1b;
+ color:white;
+ border:0;
+ border-radius:10px;
+ font-weight:bold;
+ font-size:16px;
+ margin-top:15px;
+}
+button:active{background:#a90000}
+footer{text-align:center;color:#aaa;margin-top:25px}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>PAKSENSE</h1>
+<p class="sub">FREE FIRE • FREESTYLE</p>
+
+<h2>CONFIGURAÇÃO DE DPI</h2>
+<div class="item">
+<label>Escolha seu pacote:</label>
+<select id="profile" onchange="update()">
+<option value="633">DPI 633</option>
+<option value="733">DPI 733</option>
+<option value="921">DPI 921</option>
+</select>
+<p>DPI selecionado: <span class="value" id="dpi">633</span></p>
+</div>
+
+<h2>SENSIBILIDADE</h2>
+<div class="item">
+<label>Tipo de sensibilidade:</label>
+<select id="mode" onchange="update()">
+<option value="base">Padrão do DPI</option>
+<option value="0">Alternativa 1</option>
+<option value="1">Alternativa 2</option>
+<option value="2">Alternativa 3</option>
+</select>
+</div>
+
+<div id="controls"></div>
+
+<h2>OUTRAS CONFIGURAÇÕES</h2>
+<div class="item">
+<label>Velocidade do ponteiro</label>
+<select id="pointer">
+<option>FULL</option>
+</select>
+</div>
+
+<div class="item">
+<label>Botão de atirar</label>
+<select id="fire">
+<option value="51">51%</option>
+<option value="47">47%</option>
+<option value="40">40%</option>
+</select>
+</div>
+
+<button onclick="save()">SALVAR CONFIGURAÇÕES</button>
+<p id="status" class="sub"></p>
+<footer>PAKSENSE FREESTYLE © 2026</footer>
+</div>
+
+<script>
+const profiles={
+633:[182,178,198,198,60,40],
+733:[174,160,196,190,70,40],
+921:[180,162,188,196,50,50]
+};
+
+const alternatives=[
+[176,166,198,200,90,70],
+[170,158,200,198,90,70],
+[182,184,180,194,90,70]
+];
+
+const names=[
+"Geral","Ponto vermelho","Mira 2x",
+"Mira 4x","AWM","Olhadinha"
+];
+
+function update(){
+ const dpi=document.getElementById("profile").value;
+ const mode=document.getElementById("mode").value;
+ document.getElementById("dpi").textContent=dpi;
+ const values=mode==="base"?profiles[dpi]:alternatives[Number(mode)];
+ const controls=document.getElementById("controls");
+ controls.innerHTML="";
+ names.forEach((name,i)=>{
+  const box=document.createElement("div");
+  box.className="item";
+  box.innerHTML=`
+   <label>${name}: <span class="value" id="v${i}">${values[i]}</span></label>
+   <input type="range" min="0" max="200" value="${values[i]}"
+   id="s${i}" oninput="document.getElementById('v${i}').textContent=this.value">
+  `;
+  controls.appendChild(box);
+ });
+}
+
+function save(){
+ const dpi=document.getElementById("profile").value;
+ const mode=document.getElementById("mode").value;
+ const settings={
+  dpi:dpi,
+  mode:mode,
+  sensitivity:names.map((_,i)=>
+   Number(document.getElementById("s"+i).value)),
+  pointer:document.getElementById("pointer").value,
+  fire:document.getElementById("fire").value
+ };
+ try{
+  localStorage.setItem("paksense_config",JSON.stringify(settings));
+  document.getElementById("status").textContent=
+  "CONFIGURAÇÕES SALVAS COM SUCESSO!";
+ }catch(e){
+  document.getElementById("status").textContent=
+  "Não foi possível salvar neste navegador.";
+ }
+}
+
+update();
+</script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PAKSENSEFREESTYLE</title>
 <style>
 *{box-sizing:border-box}
