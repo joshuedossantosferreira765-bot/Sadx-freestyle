@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAKSENSEFREESTYLE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080808;
+ color:white;
+ font-family:Arial,sans-serif;
+ padding:20px;
+}
+.container{
+ max-width:420px;
+ margin:auto;
+ background:#151515;
+ padding:22px;
+ border:1px solid #ff2525;
+ border-radius:18px;
+}
+h1{
+ color:#ff2929;
+ text-align:center;
+}
+p{text-align:center;color:#aaa}
+.item{
+ background:#242424;
+ padding:15px;
+ margin:15px 0;
+ border-radius:12px;
+}
+input{width:100%;accent-color:red}
+button{
+ width:100%;
+ padding:14px;
+ background:#e21b1b;
+ color:white;
+ border:0;
+ border-radius:10px;
+ font-weight:bold;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>PAKSENSE</h1>
+<p>FREE FIRE • FREESTYLE</p>
+
+<div class="item">
+<label>Geral: <span id="v1">190</span></label>
+<input type="range" min="0" max="200" value="190"
+oninput="v1.innerText=this.value">
+</div>
+
+<div class="item">
+<label>Ponto vermelho: <span id="v2">180</span></label>
+<input type="range" min="0" max="200" value="180"
+oninput="v2.innerText=this.value">
+</div>
+
+<div class="item">
+<label>Mira 2x: <span id="v3">170</span></label>
+<input type="range" min="0" max="200" value="170"
+oninput="v3.innerText=this.value">
+</div>
+
+<div class="item">
+<label>Mira 4x: <span id="v4">160</span></label>
+<input type="range" min="0" max="200" value="160"
+oninput="v4.innerText=this.value">
+</div>
+
+<button onclick="alert('Configurações ajustadas!')">
+SALVAR CONFIGURAÇÕES
+</button>
+<p>PAKSENSEFREESTYLE © 2026</p>
+</div>
+</body>
+</html>
